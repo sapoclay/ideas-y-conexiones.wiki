@@ -1,6 +1,6 @@
-Documentación del Proyecto "Ideas y Conexiones" Versión 0.5
+# Documentación del Proyecto "Ideas y Conexiones" Versión 0.5
 
-Descripción General
+## Descripción General
 
 "Ideas y Conexiones" es una aplicación que permite a los usuarios crear, visualizar y conectar ideas de manera visual. La aplicación permite añadir bloques de texto (ideas) en un espacio de trabajo y conectarlas mediante líneas, lo que facilita la organización y el análisis de conceptos relacionados. La interfaz es interactiva y ofrece la posibilidad de guardar y cargar mapas de ideas, así como exportar el resultado a un archivo PDF.
 Características Principales
@@ -15,7 +15,7 @@ Características Principales
 
 ### Clases Principales
 
-Clase EditableTextItem
+**Clase EditableTextItem**
 
 Hereda de QGraphicsTextItem y permite la creación de elementos de texto editables dentro de la escena gráfica.
 Métodos:
@@ -24,7 +24,7 @@ Métodos:
 - mouseDoubleClickEvent(self, event): Permite la edición del texto al hacer doble clic sobre él.
 - focusOutEvent(self, event): Termina la edición del texto cuando pierde el foco.
 
-Clase IdeaItem
+**Clase IdeaItem**
 
 Hereda de QGraphicsRectItem y representa un bloque de idea en la escena. Este bloque incluye texto editable y es movible, seleccionable y puede cambiar de tamaño en función del contenido.
 Métodos:
@@ -38,7 +38,7 @@ Métodos:
 - to_dict(self): Serializa el bloque de idea a un diccionario para guardar en JSON.
 - from_dict(cls, data, window): Deserializa un bloque de idea desde un diccionario.
 
-Clase ConnectionItem
+**Clase ConnectionItem**
 
 Hereda de QGraphicsPathItem y representa una conexión entre dos bloques de ideas. Incluye una flecha que indica la dirección de la relación y un texto editable.
 Métodos:
@@ -52,14 +52,14 @@ Métodos:
 - to_dict(self): Serializa la conexión a un diccionario para guardar en JSON.
 - from_dict(cls, data, scene, item_dict): Deserializa una conexión desde un diccionario.
 
-Clase HelpWindow
+**Clase HelpWindow**
 
 Hereda de QWidget y muestra una ventana con instrucciones de uso de la aplicación.
 Métodos:
 
 - __init__(self): Inicializa la ventana de ayuda con el texto de las instrucciones.
 
-Clase MainWindow
+**Clase MainWindow**
 
 Hereda de QMainWindow y constituye la ventana principal de la aplicación, donde se manejan las ideas, conexiones y diversas acciones del usuario.
 Métodos:
@@ -81,33 +81,33 @@ Métodos:
 - closeEvent(self, event): Pregunta al usuario si desea salir antes de cerrar la aplicación.
 - export_to_pdf(self): Exporta el mapa de ideas actual a un archivo PDF.
 
-Instrucciones de Uso
-Añadir Ideas
+## Instrucciones de Uso
+### Añadir Ideas
 
     Escribe el texto en el campo "Idea" en la barra de herramientas.
     Haz clic en "Añadir Idea" para crear un nuevo bloque de idea.
 
-Conectar Ideas
+### Conectar Ideas
 
     Introduce los números correspondientes a las ideas en los campos "Conectar de (número)" y "a (número)".
     Haz clic en "Añadir Conexión" para crear una conexión entre las ideas seleccionadas.
 
-Modificar Ideas y Conexiones
+### Modificar Ideas y Conexiones
 
     Cambiar Color: Selecciona una idea y haz clic en "Cambiar Color" para personalizar su color.
     Eliminar: Selecciona una idea o conexión y presiona la tecla "Suprimir" para eliminarla.
 
-Guardar y Cargar
+### Guardar y Cargar
 
     Guardar: Selecciona "Guardar" en el menú "Archivo" para guardar el mapa de ideas en un archivo JSON.
     Cargar: Selecciona "Cargar" en el menú "Archivo" para cargar un mapa de ideas desde un archivo JSON.
     Exportar a PDF: Selecciona "Exportar a PDF" en el menú "Archivo" para guardar el mapa de ideas como un archivo PDF.
 
-Instrucciones de Uso
+**Instrucciones de Uso**
 
 Puedes acceder a las instrucciones detalladas de uso a través del menú "Ayuda" en la opción "Cómo usar el programa".
 Acerca del Proyecto
 
-Este proyecto es mantenido y desarrollado por [Nombre del Equipo/Desarrollador]. Puedes encontrar más información y acceder al código fuente en [Repositorio de GitHub](https://github.com/sapoclay/ideas-y-conexiones).
+Este proyecto ha sido desarrollado por entreunosyceros.net. Puedes encontrar más información y acceder al código fuente en [Repositorio de GitHub](https://github.com/sapoclay/ideas-y-conexiones).
 
 Esta documentación está diseñada para ser clara y fácil de seguir, proporcionando una descripción completa de las funcionalidades y métodos principales del proyecto. Puedes copiar y pegar este contenido en la Wiki de tu proyecto en GitHub.
