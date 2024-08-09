@@ -1,110 +1,112 @@
-Welcome to the ideas-y-conexiones wiki!
+Documentación del Proyecto "Ideas y Conexiones" Versión 0.5
 
-A continuación se presenta la documentación del código proporcionado. Este es un proyecto escrito en Python que utiliza PyQt5 para crear una aplicación de escritorio que permite a los usuarios crear y conectar visualmente ideas. La aplicación permite a los usuarios agregar, mover, conectar, editar y eliminar ideas representadas como cuadros en un área gráfica. También incluye funcionalidades para guardar y cargar proyectos, así como para exportar el mapa de ideas a un archivo PDF.
-Índice de Contenidos
+Descripción General
 
-    [Resumen](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#resumen)
-    [Clases Principales](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#clases-principales)
-        [EditableTextItem](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#clase-editabletextitem)
-        [IdeaItem](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#clase-ideaitem)
-        [ConnectionItem](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#clase-connectionitem)
-        [HelpWindow](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#clase-helpwindow)
-        [MainWindow](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#clase-mainwindow)
-    [Funciones Principales](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#funciones-principales)
-        [add_idea](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#add_idea)
-        [add_connection](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#add_connection)
-        [change_color](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#change_color)
-        [save_file](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#save_file)
-        [load_file](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#load_file)
-        [export_to_pdf](https://github.com/sapoclay/ideas-y-conexiones/wiki/_new#export_to_pdf)
+"Ideas y Conexiones" es una aplicación que permite a los usuarios crear, visualizar y conectar ideas de manera visual. La aplicación permite añadir bloques de texto (ideas) en un espacio de trabajo y conectarlas mediante líneas, lo que facilita la organización y el análisis de conceptos relacionados. La interfaz es interactiva y ofrece la posibilidad de guardar y cargar mapas de ideas, así como exportar el resultado a un archivo PDF.
+Características Principales
 
-Resumen
+    Creación de Ideas: Añade bloques de ideas en la interfaz gráfica.
+    Conexión de Ideas: Conecta ideas entre sí para mostrar relaciones.
+    Edición: Edita el texto de las ideas y de las conexiones directamente en la interfaz.
+    Personalización: Cambia el color de los bloques de ideas.
+    Guardado y Carga: Guarda tus mapas de ideas en un archivo JSON y cárgalos en cualquier momento.
+    Exportación: Exporta tus mapas de ideas a un archivo PDF.
+    Ayuda y Acerca de: Instrucciones de uso incluidas y opción de visualizar la información sobre la aplicación.
 
-Este código implementa una aplicación de escritorio que permite crear y gestionar ideas y sus conexiones. Las ideas se representan como cuadros amarillos movibles en un área gráfica y se pueden conectar entre sí mediante líneas. La interfaz de usuario está construida utilizando PyQt5, y permite operaciones como agregar, mover, editar, conectar, eliminar ideas, y guardar/cargar el proyecto en un archivo JSON. También ofrece la opción de exportar el mapa de ideas a un archivo PDF.
 Clases Principales
 Clase EditableTextItem
 
-Esta clase hereda de QGraphicsTextItem y se utiliza para crear elementos de texto que pueden ser editados en el lugar. Proporciona la funcionalidad para editar el texto con un doble clic y finalizar la edición al perder el foco.
+Hereda de QGraphicsTextItem y permite la creación de elementos de texto editables dentro de la escena gráfica.
+Métodos:
 
-    Métodos:
-        __init__(self, text, parent=None): Inicializa un elemento de texto editable.
-        mouseDoubleClickEvent(self, event): Permite la edición del texto al hacer doble clic.
-        focusOutEvent(self, event): Finaliza la edición al perder el foco.
+    __init__(self, text, parent=None): Inicializa un elemento de texto editable con interacciones limitadas por defecto.
+    mouseDoubleClickEvent(self, event): Permite la edición del texto al hacer doble clic sobre él.
+    focusOutEvent(self, event): Termina la edición del texto cuando pierde el foco.
 
 Clase IdeaItem
 
-Esta clase hereda de QGraphicsRectItem y representa una idea en la interfaz gráfica. Cada idea es un rectángulo amarillo que puede moverse, editarse y cambiar de tamaño según el contenido del texto.
+Hereda de QGraphicsRectItem y representa un bloque de idea en la escena. Este bloque incluye texto editable y es movible, seleccionable y puede cambiar de tamaño en función del contenido.
+Métodos:
 
-    Métodos:
-        __init__(self, number, text, x, y, window): Inicializa un objeto IdeaItem con un número identificador, texto y posición.
-        update_size(self, event=None): Ajusta el tamaño del rectángulo en función del texto contenido.
-        keyPressEvent(self, event): Gestiona eventos de teclado para editar o eliminar la idea.
-        mouseDoubleClickEvent(self, event): Permite editar el texto al hacer doble clic.
-        mouseReleaseEvent(self, event): Actualiza las conexiones al soltar el ratón.
-        set_color(self, color): Cambia el color del rectángulo de la idea.
-        to_dict(self): Serializa la idea en un diccionario para guardar.
-        from_dict(cls, data, window): Método de clase para crear una IdeaItem a partir de un diccionario.
+    __init__(self, number, text, x, y, window): Inicializa un bloque de idea en la posición dada.
+    update_size(self, event=None): Actualiza el tamaño del bloque en función del contenido del texto.
+    keyPressEvent(self, event): Gestiona eventos de teclado como la confirmación de texto o la eliminación del bloque.
+    mouseDoubleClickEvent(self, event): Permite la edición del texto del bloque al hacer doble clic.
+    mouseReleaseEvent(self, event): Actualiza las conexiones relacionadas cuando se mueve el bloque.
+    set_color(self, color): Cambia el color de fondo del bloque.
+    to_dict(self): Serializa el bloque de idea a un diccionario para guardar en JSON.
+    from_dict(cls, data, window): Deserializa un bloque de idea desde un diccionario.
 
 Clase ConnectionItem
 
-Esta clase hereda de QGraphicsPathItem y representa una conexión visual entre dos IdeaItem. Las conexiones pueden ser líneas rectas o bucles si conectan una idea consigo misma.
+Hereda de QGraphicsPathItem y representa una conexión entre dos bloques de ideas. Incluye una flecha que indica la dirección de la relación y un texto editable.
+Métodos:
 
-    Métodos:
-        __init__(self, start_item, end_item, scene, text="[Editar]"): Inicializa una conexión entre dos IdeaItem.
-        update_position(self): Actualiza la posición de la conexión cuando se mueven las ideas conectadas.
-        draw_straight_connection(self, start_point, end_point): Dibuja una línea recta entre dos ideas.
-        draw_loop_connection(self, rect_center): Dibuja un bucle cuando una idea se conecta consigo misma.
-        update_arrow_and_text(self, end_point, angle, midpoint=None): Actualiza la posición de la flecha y el texto asociado con la conexión.
-        keyPressEvent(self, event): Gestiona eventos de teclado para eliminar la conexión.
-        to_dict(self): Serializa la conexión en un diccionario para guardar.
-        from_dict(cls, data, scene, item_dict): Método de clase para crear una ConnectionItem a partir de un diccionario.
+    __init__(self, start_item, end_item, scene, text="[Editar]"): Inicializa una conexión entre dos bloques de ideas.
+    update_position(self): Actualiza la posición de la conexión en función de la posición de los bloques conectados.
+    draw_straight_connection(self, start_point, end_point): Dibuja una conexión recta entre dos bloques de ideas diferentes.
+    draw_loop_connection(self, rect_center): Dibuja una conexión en bucle para conectar un bloque consigo mismo.
+    update_arrow_and_text(self, end_point, angle, midpoint=None): Actualiza la posición de la flecha y del texto asociado a la conexión.
+    keyPressEvent(self, event): Gestiona eventos de teclado como la eliminación de la conexión.
+    to_dict(self): Serializa la conexión a un diccionario para guardar en JSON.
+    from_dict(cls, data, scene, item_dict): Deserializa una conexión desde un diccionario.
 
 Clase HelpWindow
 
-Esta clase hereda de QWidget y proporciona una ventana de ayuda que muestra las instrucciones de uso de la aplicación.
+Hereda de QWidget y muestra una ventana con instrucciones de uso de la aplicación.
+Métodos:
 
-    Métodos:
-        __init__(self): Inicializa la ventana de ayuda con instrucciones HTML.
+    __init__(self): Inicializa la ventana de ayuda con el texto de las instrucciones.
 
 Clase MainWindow
 
-Esta clase hereda de QMainWindow y es la ventana principal de la aplicación. Contiene la interfaz de usuario, incluyendo menús, barra de herramientas y el área gráfica donde se manejan las ideas y sus conexiones.
+Hereda de QMainWindow y constituye la ventana principal de la aplicación, donde se manejan las ideas, conexiones y diversas acciones del usuario.
+Métodos:
 
-    Métodos:
-        __init__(self): Inicializa la ventana principal y configura la interfaz de usuario.
-        initUI(self): Configura los menús y la barra de herramientas.
-        create_toolbar(self): Crea y configura la barra de herramientas.
-        add_idea(self): Añade una nueva idea a la escena.
-        add_connection(self): Conecta dos ideas en la escena.
-        change_color(self): Cambia el color de las ideas seleccionadas.
-        update_connections(self): Actualiza todas las conexiones al mover una idea.
-        remove_idea(self, idea_item): Elimina una idea y sus conexiones asociadas.
-        remove_connection(self, connection_item): Elimina una conexión.
-        clear_all(self): Limpia la escena de todas las ideas y conexiones.
-        save_file(self): Guarda el proyecto actual en un archivo JSON.
-        load_file(self): Carga un proyecto desde un archivo JSON.
-        show_about(self): Muestra una ventana "Acerca de" con información sobre la aplicación.
-        export_to_pdf(self): Exporta la escena a un archivo PDF.
-        closeEvent(self, event): Maneja el cierre de la aplicación, mostrando un diálogo de confirmación.
+    __init__(self): Inicializa la ventana principal y la escena gráfica.
+    initUI(self): Configura la interfaz de usuario, incluyendo la barra de menú y la barra de herramientas.
+    create_toolbar(self): Crea y configura la barra de herramientas con los botones y campos de entrada necesarios.
+    add_idea(self): Añade un nuevo bloque de idea a la escena.
+    find_free_position(self, width, height): Encuentra una posición libre en la escena para colocar un nuevo bloque de idea.
+    add_connection(self): Crea una nueva conexión entre dos bloques de ideas.
+    change_color(self): Cambia el color del bloque de idea seleccionado.
+    update_connections(self): Actualiza la posición de todas las conexiones existentes.
+    remove_idea(self, idea_item): Elimina un bloque de idea y sus conexiones asociadas.
+    remove_connection(self, connection_item): Elimina una conexión de la escena.
+    clear_all(self): Limpia la escena y reinicia los contadores.
+    save_file(self): Guarda el mapa de ideas actual en un archivo JSON.
+    load_file(self): Carga un mapa de ideas desde un archivo JSON.
+    show_about(self): Muestra una ventana con información sobre la aplicación.
+    closeEvent(self, event): Pregunta al usuario si desea salir antes de cerrar la aplicación.
+    export_to_pdf(self): Exporta el mapa de ideas actual a un archivo PDF.
 
-Funciones Principales
-add_idea
+Instrucciones de Uso
+Añadir Ideas
 
-Añade una nueva idea a la escena. El texto de la idea se toma del campo de entrada correspondiente, y la nueva idea se posiciona automáticamente en una ubicación libre en la escena.
-add_connection
+    Escribe el texto en el campo "Idea" en la barra de herramientas.
+    Haz clic en "Añadir Idea" para crear un nuevo bloque de idea.
 
-Conecta dos ideas en la escena, dibujando una línea entre ellas. Los números de las ideas a conectar se introducen en campos de entrada específicos.
-change_color
+Conectar Ideas
 
-Permite al usuario cambiar el color de las ideas seleccionadas. Abre un cuadro de diálogo para seleccionar un color.
-save_file
+    Introduce los números correspondientes a las ideas en los campos "Conectar de (número)" y "a (número)".
+    Haz clic en "Añadir Conexión" para crear una conexión entre las ideas seleccionadas.
 
-Guarda el proyecto actual en un archivo JSON. El archivo contiene la información de todas las ideas y conexiones, permitiendo cargar el proyecto posteriormente.
-load_file
+Modificar Ideas y Conexiones
 
-Carga un proyecto desde un archivo JSON. Restaura todas las ideas y conexiones guardadas previamente en la escena.
-export_to_pdf
+    Cambiar Color: Selecciona una idea y haz clic en "Cambiar Color" para personalizar su color.
+    Eliminar: Selecciona una idea o conexión y presiona la tecla "Suprimir" para eliminarla.
 
-Exporta el contenido actual de la escena a un archivo PDF. Esto permite imprimir o compartir el mapa de ideas en formato PDF.
+Guardar y Cargar
 
-Este código constituye una aplicación completa para crear, visualizar y gestionar ideas y sus conexiones en un formato gráfico. Las funcionalidades incluidas permiten un alto grado de personalización y flexibilidad en el manejo de ideas, haciendo de esta aplicación una herramienta útil para el brainstorming y la organización visual de conceptos.
+    Guardar: Selecciona "Guardar" en el menú "Archivo" para guardar el mapa de ideas en un archivo JSON.
+    Cargar: Selecciona "Cargar" en el menú "Archivo" para cargar un mapa de ideas desde un archivo JSON.
+    Exportar a PDF: Selecciona "Exportar a PDF" en el menú "Archivo" para guardar el mapa de ideas como un archivo PDF.
+
+Instrucciones de Uso
+
+Puedes acceder a las instrucciones detalladas de uso a través del menú "Ayuda" en la opción "Cómo usar el programa".
+Acerca del Proyecto
+
+Este proyecto es mantenido y desarrollado por [Nombre del Equipo/Desarrollador]. Puedes encontrar más información y acceder al código fuente en [Repositorio de GitHub](https://github.com/sapoclay/ideas-y-conexiones).
+
+Esta documentación está diseñada para ser clara y fácil de seguir, proporcionando una descripción completa de las funcionalidades y métodos principales del proyecto. Puedes copiar y pegar este contenido en la Wiki de tu proyecto en GitHub.
